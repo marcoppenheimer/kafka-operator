@@ -5,14 +5,13 @@ on:
     - cron: '0 9 1 * *'  # Monthly on the 1st at 09:00 UTC
   workflow_dispatch:
 
-permissions:
-  contents: write
-  id-token: write
-  issues: write
-  pull-requests: write
-
 jobs:
   triage:
+    permissions:
+      contents: write
+      id-token: write
+      issues: write
+      pull-requests: write
     uses: canonical/upstreamtriage/.github/workflows/product-feature-triage.yaml@main
     secrets:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
